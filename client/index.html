@@ -3,8 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#a91456" data-light="#a91456" data-dark="#30162a" />
+    <script>
+      (() => {
+        const modes = ["light", "dark", "system"];
+        let mode = "system";
+        try {
+          const saved = localStorage.getItem("pedagoclick.appearance");
+          if (modes.includes(saved)) mode = saved;
+        } catch {}
+        const theme = mode === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : mode;
+        document.documentElement.dataset.appearance = mode;
+        document.documentElement.dataset.theme = theme;
+        const color = document.querySelector('meta[name="theme-color"]');
+        color.content = color.dataset[theme];
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>client</title>
+    <title>Pedagoclick · Academic workspace</title>
   </head>
   <body>
     <div id="root"></div>

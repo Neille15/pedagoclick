@@ -1,4 +1,5 @@
 const roundTwo = (value) => Math.round((value + 1e-10) * 100) / 100;
+const roundedAverage = (values) => Math.round(values.reduce((sum, value) => sum + value, 0) / values.length);
 
 function percentage(items) {
   if (items.length === 0 || items.some((item) => item.score == null ||
@@ -38,5 +39,23 @@ export function calculateTermGrade(items, weights, examShares, year, transmutati
 
 export function finalGrade(terms) {
   if (terms.length !== 3 || terms.some((term) => term === null)) return null;
-  return Math.round(terms.reduce((sum, term) => sum + term, 0) / terms.length);
+  return roundedAverage(terms);
+}
+
+export function reportAverages(subjects) {
+  const complete = subjects.length > 0 && subjects.every((subject) => subject.final !== null);
+  if (complete) {
+    return { complete, average: roundedAverage(subjects.map((subject) => subject.final)), provisionalAverage: null };
+  }
+
+  const subjectPreviews = [];
+  for (const subject of subjects) {
+    const grades = subject.terms.filter((term) => !term.upcoming && Number.isFinite(term.grade)).map((term) => term.grade);
+    if (grades.length > 0) subjectPreviews.push(roundedAverage(grades));
+  }
+  return {
+    complete,
+    average: null,
+    provisionalAverage: subjectPreviews.length > 0 ? roundedAverage(subjectPreviews) : null,
+  };
 }

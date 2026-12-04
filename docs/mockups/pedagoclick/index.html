@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#DB2777">
+  <title>Pedagoclick · Interactive design prototype</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="admin.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header-shell" id="workspace-header">
+    <div class="hover-edge" id="hover-edge" aria-hidden="true"></div>
+    <button class="reveal-navigation" id="reveal-navigation" type="button" aria-controls="header-content" aria-label="Show top navigation" data-icon="chevron"></button>
+    <div class="header-content" id="header-content">
+      <div class="topbar">
+        <div class="brand"><span class="logo" data-icon="book"></span><div>Pedago<span class="brand-accent">click</span><small id="workspace-label">Teaching workspace</small></div></div>
+        <button class="icon-button mobile-menu" type="button" id="menu" aria-label="Toggle workspace menu" aria-expanded="false" aria-controls="nav"><span data-icon="menu"></span><span>Menu</span></button>
+        <div class="top-actions">
+          <label class="term demo-role"><span class="preview-label" aria-hidden="true">Preview as</span><span class="sr">Preview role</span><select id="preview-role">
+            <option value="teacher">Subject teacher</option><option value="adviser">Adviser</option><option value="admin">Administrator</option>
+          </select></label>
+          <button type="button" class="search-button" id="open-search" aria-label="Search workspace"><span data-icon="search"></span><span class="search-copy">Search workspace</span><kbd>/</kbd></button>
+          <label class="term" id="term-control"><span data-icon="calendar"></span><span class="sr">School year and term</span><select id="term"><option value="2">SY 2026–27 · Term 2</option><option value="1">SY 2026–27 · Term 1</option></select></label>
+          <label class="term appearance"><span class="appearance-label" aria-hidden="true">Appearance</span><span class="sr">Appearance</span><select id="appearance">
+            <option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option>
+          </select></label>
+          <div class="profile"><span class="avatar" id="profile-avatar">MR</span><div><strong id="profile-name">Maria Reyes</strong><small id="profile-role">Subject teacher</small></div></div>
+        </div>
+      </div>
+      <nav id="nav" class="workspace-nav" aria-label="Workspace"></nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="footer">Pedagoclick design prototype <span>·</span> Fictional school data <span>·</span> <a class="footer-link" href="login.html">Sign-in preview</a></footer>
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+    <div class="dialog-head"><div><p class="eyebrow" id="drawer-label"></p><h2 id="drawer-title"></h2></div><button type="button" class="icon-button" data-close="drawer" aria-label="Close details" data-icon="close"></button></div>
+    <div id="drawer-body"></div>
+  </dialog>
+  <dialog class="finder" id="finder" aria-labelledby="finder-title">
+    <div class="dialog-head"><h2 id="finder-title">Search workspace</h2><button type="button" class="icon-button" data-close="finder" aria-label="Close search" data-icon="close"></button></div>
+    <label class="field search-field"><span data-icon="search"></span><span class="sr" id="query-label">Search workspace</span><input id="query" placeholder="Search views, classes, or learners" autocomplete="off" autofocus></label>
+    <div id="results"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

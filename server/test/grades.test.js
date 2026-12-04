@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calculateTermGrade, finalGrade } from "../src/services/grades.js";
+import { calculateTermGrade, finalGrade, reportAverages } from "../src/services/grades.js";
 
 const weights = { written_work_weight: 20, performance_task_weight: 50, examination_weight: 30 };
 const shares = [
@@ -42,4 +42,16 @@ test("final grade rounds the mean and remains blank with fewer than three term g
   assert.equal(finalGrade([75, 80, 87]), 81);
   assert.equal(finalGrade([75, 80, null]), null);
   assert.equal(finalGrade([75, 80]), null);
+});
+
+test("provisional report average uses available numeric grades and weights each subject equally", () => {
+  assert.deepEqual(reportAverages([
+    { final: null, terms: [{ grade: 84 }, { grade: 86, open: true }, { grade: 65, upcoming: true }] },
+    { final: null, terms: [{ grade: 91 }, { grade: null }] },
+    { final: null, terms: [{ grade: null, descriptor: "A" }] },
+  ]), { complete: false, average: null, provisionalAverage: 88 });
+  assert.deepEqual(reportAverages([{ final: null, terms: [{ grade: 90, upcoming: true }] }]),
+    { complete: false, average: null, provisionalAverage: null });
+  assert.deepEqual(reportAverages([{ final: 80 }, { final: 85 }]),
+    { complete: true, average: 83, provisionalAverage: null });
 });

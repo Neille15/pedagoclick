@@ -1,19 +1,13 @@
-# React + Vite
+# Pedagoclick frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Use the [project setup guide](../README.md) to configure Express and Vite. Run `npm run dev` from this folder for development. Run `npm run lint` and `npm run build` before handing off a change.
 
-Currently, two official plugins are available:
+Route screens are in `src/pages/`. Shared interface components are in `src/components/`. Forms and views specific to students, grading, reports, and administration are in `src/features/`. Fetch requests use `src/lib/httpClient.js`, and React reads use `src/hooks/useApi.js`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The browser characterization test uses mock API responses for the enrollment drawer, request cancellation, session expiry, and the report print view. It requires Playwright and a Chromium browser in the test environment. The app has no Playwright runtime dependency.
 
-## React Compiler
+1. Build the client and start `npm run preview -- --host 127.0.0.1 --port 55537`.
+2. Run `npm run test:browser`. Set `TEST_WEB_URL` if the preview uses a different URL. Set `PLAYWRIGHT_MODULE` or `BROWSER_EXECUTABLE` if Playwright or the browser is installed outside the client package.
+3. Set `TEST_SCREENSHOTS_DIR` to an existing folder to collect the mobile and desktop drawer screenshots. Without it, the test uses a temporary directory.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+See [Code standards](../CODE_STANDARDS.md) for formatting and folder conventions.

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a91456">
+  <title>Admin assignments · Pedagoclick mockup</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url("../../../client/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root {
+      font-family: Inter, system-ui, sans-serif;
+      color: #381b30;
+      background: #fff5f9;
+      --brand: #a91456;
+      --gold: #ffd43b;
+      --surface: #fff;
+      --line: #ead5e2;
+      --muted: #715367;
+      --selected: #fce6f1;
+      --shadow: 0 8px 28px rgb(56 27 48 / 9%);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    button, select { font: inherit; color: inherit; }
+    button, select {
+      min-height: 44px;
+      border: 1px solid #977488;
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    button { padding: 8px 12px; font-size: .875rem; font-weight: 650; cursor: pointer; }
+    button:hover { border-color: var(--brand); background: var(--selected); }
+    select { display: block; width: 100%; padding: 8px 10px; font-size: .9375rem; }
+    :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+    .top { background: var(--brand); color: #fff; }
+    .top-inner {
+      max-width: 1040px;
+      margin: auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 1.2rem; font-weight: 750; }
+    .brand-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--gold); color: #381b30; }
+    .brand-accent { color: var(--gold); }
+    .preview { font-size: .8125rem; }
+    main { max-width: 1040px; margin: auto; padding: 28px 24px; }
+    .panel { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+    .page-context { margin: 0 0 6px; color: var(--brand); font-size: .875rem; font-weight: 700; }
+    h1 { margin: 0 0 6px; font-size: clamp(1.55rem, 4vw, 1.85rem); letter-spacing: -.035em; }
+    .intro { margin: 0 0 24px; color: var(--muted); font-size: .9375rem; }
+    .workspace { display: grid; grid-template-columns: minmax(145px, 186px) minmax(0, 1fr); gap: 20px; align-items: start; }
+    label { display: block; margin-bottom: 5px; font-size: .875rem; font-weight: 650; }
+    .grade-control { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff5f9; }
+    .sections { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .sections-header {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      padding: 14px 16px; background: #fff5f9; border-bottom: 1px solid var(--line);
+    }
+    h2 { margin: 0; font-size: 1.05rem; }
+    .caption { color: var(--muted); font-size: .8125rem; }
+    .rows { list-style: none; margin: 0; padding: 0 16px; }
+    .section-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 15px 0; }
+    .section-row + .section-row { border-top: 1px solid var(--line); }
+    .section-name { display: block; margin-bottom: 3px; font-size: .9375rem; font-weight: 720; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .primary { color: #fff; background: var(--brand); border-color: var(--brand); }
+    .primary:hover { color: #fff; background: #881246; }
+    .secondary { color: var(--brand); border-color: var(--brand); }
+    .result { margin: 14px 0 0; font-size: .875rem; color: #166534; }
+    .result:empty { display: none; }
+    dialog {
+      width: min(460px, calc(100% - 24px)); max-height: calc(100dvh - 24px);
+      padding: 22px; border: 1px solid var(--line); border-radius: 16px; color: inherit; box-shadow: var(--shadow);
+    }
+    dialog::backdrop { background: rgb(34 12 31 / 48%); }
+    .dialog-header { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .close { min-width: 44px; padding: 0; font-size: 1.35rem; }
+    .dialog-context { margin: 6px 0 16px; line-height: 1.5; }
+    form { display: grid; gap: 14px; }
+    form .actions { justify-content: end; }
+    [hidden] { display: none; }
+    @keyframes enter { from { opacity: .45; translate: 0 6px; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .sections.refreshed, dialog[open] { animation: enter 180ms ease-out; }
+    }
+    @media (max-width: 790px) {
+      .section-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      main { padding: 16px; }
+      .top-inner { padding-inline: 16px; }
+      .preview { max-width: 13ch; text-align: end; }
+      .panel { padding: 16px; }
+      .workspace { grid-template-columns: 1fr; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 7a6 6 0 0 0-6-3H3v14h3a6 6 0 0 1 6 3 6 6 0 0 1 6-3h3V4h-3a6 6 0 0 0-6 3Zm0 0v14"/></svg></span>
+        <span>Pedago<span class="brand-accent">click</span></span>
+      </div>
+      <span class="preview">Interactive mockup · Sample data</span>
+    </div>
+  </header>
+  <main>
+    <section class="panel" aria-labelledby="page-title">
+      <p class="page-context">Admin Tools / Assignments</p>
+      <h1 id="page-title">Teaching assignments</h1>
+      <p class="intro">Choose a grade level to see its sections for SY 2026–2027.</p>
+      <div class="workspace">
+        <div class="grade-control">
+          <label for="grade">Grade level</label>
+          <select id="grade">
+            <option value="1">Grade 1</option><option value="2">Grade 2</option>
+            <option value="3" selected>Grade 3</option><option value="4">Grade 4</option>
+            <option value="5">Grade 5</option><option value="6">Grade 6</option>
+          </select>
+        </div>
+        <section class="sections" id="sections" aria-labelledby="sections-title">
+          <div class="sections-header">
+            <h2 id="sections-title"></h2>
+            <span class="caption" id="section-count" aria-live="polite"></span>
+          </div>
+          <ul class="rows" id="rows"></ul>
+        </section>
+      </div>
+      <p class="result" id="result" role="status"></p>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="dialog-title" aria-describedby="dialog-context">
+    <div class="dialog-header">
+      <h2 id="dialog-title"></h2>
+      <button class="close" type="button" id="close" aria-label="Close">×</button>
+    </div>
+    <p class="caption dialog-context" id="dialog-context"></p>
+    <form>
+      <div id="subject-field">
+        <label for="subject">Subject</label>
+        <select id="subject" name="subject"></select>
+      </div>
+      <div>
+        <label for="teacher">Teacher</label>
+        <select id="teacher" name="teacher" required></select>
+      </div>
+      <p class="caption" style="margin:0">Preview changes reset when you reload.</p>
+      <div class="actions">
+        <button type="button" id="cancel">Cancel</button>
+        <button class="primary" type="submit">Save assignment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const sectionNames = {
+      1: ["Sampaguita", "Gumamela", "Rosal"],
+      2: ["Mango", "Guava", "Papaya"],
+      3: ["Maya", "Kalaw", "Agila"],
+      4: ["Narra", "Molave", "Yakal"],
+      5: ["Jade", "Ruby", "Sapphire"],
+      6: ["Bayanihan", "Paggalang", "Katapatan"],
+    };
+    const adviserNames = ["Ana Reyes", "Luis Santos", "Mara Flores"];
+    const subjectTeachers = ["Daniel Cruz", "Elena Ramos", "Rosa Mendoza"];
+    const subjects = ["English", "Filipino", "Mathematics", "Science"];
+    const assignments = new Map();
+    const grade = document.querySelector("#grade");
+    const sections = document.querySelector("#sections");
+    const rows = document.querySelector("#rows");
+    const result = document.querySelector("#result");
+    const dialog = document.querySelector("dialog");
+    const subject = document.querySelector("#subject");
+    const teacher = document.querySelector("#teacher");
+    let selected;
+    let opener;
+
+    function assignmentKey(section, field) {
+      return [section.grade, section.name, field].join("/");
+    }
+
+    function addAction(row, section, type) {
+      const action = document.createElement("button");
+      action.type = "button";
+      action.className = type === "adviser" ? "primary" : "secondary";
+      action.textContent = type === "adviser" ? "Assign adviser" : "Assign subject teacher";
+      action.setAttribute("aria-label", action.textContent + " for " + section.name);
+      action.addEventListener("click", () => openAssignment(section, type, action));
+      row.append(action);
+    }
+
+    function renderSections(animate = true) {
+      const number = Number(grade.value);
+      document.querySelector("#sections-title").textContent = "Grade " + number + " sections";
+      document.querySelector("#section-count").textContent = sectionNames[number].length + " sections";
+      rows.replaceChildren();
+      for (const name of sectionNames[number]) {
+        const section = { grade: number, name };
+        const row = document.createElement("li");
+        row.className = "section-row";
+        const details = document.createElement("div");
+        const heading = document.createElement("strong");
+        heading.className = "section-name";
+        heading.textContent = name;
+        const adviser = assignments.get(assignmentKey(section, "adviser"));
+        const status = document.createElement("span");
+        status.className = "caption";
+        status.textContent = adviser ? "Adviser: " + adviser : "No adviser assigned";
+        const assignedCount = subjects.filter((subject) => assignments.has(assignmentKey(section, subject))).length;
+        if (assignedCount) status.textContent += " · " + assignedCount + (assignedCount === 1 ? " subject assigned" : " subjects assigned");
+        details.append(heading, status);
+        const actions = document.createElement("div");
+        actions.className = "actions";
+        if (number >= 3) addAction(actions, section, "subject");
+        addAction(actions, section, "adviser");
+        row.append(details, actions);
+        rows.append(row);
+      }
+      if (animate) {
+        sections.classList.remove("refreshed");
+        requestAnimationFrame(() => requestAnimationFrame(() => sections.classList.add("refreshed")));
+      }
+    }
+
+    function fieldKey() {
+      return selected.type === "adviser" ? "adviser" : subject.value;
+    }
+
+    function openAssignment(section, type, button) {
+      selected = { section, type };
+      opener = button;
+      const adviser = type === "adviser";
+      document.querySelector("#dialog-title").textContent = adviser ? "Assign adviser" : "Assign subject teacher";
+      document.querySelector("#dialog-context").textContent = "Grade " + section.grade + " · " + section.name + " · SY 2026–2027";
+      document.querySelector("#subject-field").hidden = adviser;
+      subject.replaceChildren(...subjects.map((name) => new Option(name)));
+      teacher.replaceChildren(new Option("Choose a teacher", ""), ...(adviser ? adviserNames : subjectTeachers).map((name) => new Option(name)));
+      teacher.value = assignments.get(assignmentKey(section, fieldKey())) ?? "";
+      dialog.showModal();
+      (adviser ? teacher : subject).focus();
+    }
+
+    grade.addEventListener("change", () => {
+      result.textContent = "";
+      renderSections();
+    });
+    subject.addEventListener("change", () => {
+      teacher.value = assignments.get(assignmentKey(selected.section, fieldKey())) ?? "";
+    });
+    document.querySelector("#close").addEventListener("click", () => dialog.close());
+    document.querySelector("#cancel").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => opener?.focus());
+    dialog.querySelector("form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const openerLabel = opener.getAttribute("aria-label");
+      assignments.set(assignmentKey(selected.section, fieldKey()), teacher.value);
+      result.textContent = teacher.value + " assigned for " + selected.section.name + " in this preview.";
+      dialog.close();
+      renderSections(false);
+      opener = [...rows.querySelectorAll("button")].find((button) => button.getAttribute("aria-label") === openerLabel);
+    });
+
+    renderSections(false);
+  </script>
+</body>
+</html>

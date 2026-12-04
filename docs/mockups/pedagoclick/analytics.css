@@ -1,0 +1,368 @@
+.analytics-page {
+  display: grid;
+  gap: 18px;
+}
+
+.analytics-heading,
+.analytics-intro,
+.analytics-source,
+.analytics-filter-heading,
+.analytics-metric > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.analytics-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-block: 5px 3px;
+}
+
+.analytics-intro {
+  align-items: flex-start;
+}
+
+.analytics-heading-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--link);
+}
+
+.analytics-heading-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.analytics-heading .eyebrow {
+  margin-block: 2px 5px;
+  color: var(--link);
+}
+
+.analytics-heading h1 {
+  margin-bottom: 3px;
+  font-size: clamp(27px, 4vw, 42px);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+}
+
+.analytics-source {
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.analytics-filters,
+.analytics-metric,
+.analytics-chart {
+  padding: clamp(14px, 2.1vw, 22px);
+}
+
+.analytics-filter-heading {
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+
+.analytics-filter-heading h2,
+.analytics-chart h2 {
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.analytics-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 11px;
+}
+
+.analytics-filter-grid select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.analytics-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 38px;
+  margin-top: 6px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 630;
+}
+
+.analytics-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+
+.analytics-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.analytics-metric {
+  min-width: 0;
+}
+
+.analytics-metric > div {
+  gap: 9px;
+}
+
+.analytics-metric h2 {
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.analytics-metric .glyph {
+  width: 33px;
+  height: 33px;
+}
+
+.analytics-metric .glyph svg {
+  width: 17px;
+  height: 17px;
+}
+
+.analytics-metric > strong {
+  display: block;
+  margin-block: 9px 2px;
+  color: var(--ink);
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -.055em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+.analytics-chart-head {
+  margin-bottom: 13px;
+}
+
+.analytics-chart-head p {
+  margin-top: 4px;
+}
+
+.analytics-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 18px;
+  gap: 6px 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 5px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font-size: 13px;
+}
+
+.analytics-row:hover,
+.analytics-row:focus-visible {
+  background: var(--primary-soft);
+}
+
+.analytics-row-name {
+  font-weight: 650;
+}
+
+.analytics-row-count {
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics-row-count strong {
+  margin-inline-start: 6px;
+  color: var(--ink);
+}
+
+.analytics-row .track {
+  grid-column: 1 / 3;
+  width: 100%;
+  height: 7px;
+  background: var(--line);
+}
+
+.analytics-warning .track i {
+  background: var(--warning);
+}
+
+.analytics-ready .track i {
+  background: var(--success);
+}
+
+.analytics-row-arrow {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: var(--link);
+}
+
+.analytics-row-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+.analytics-chart-empty,
+.analytics-empty {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+@media (max-width: 820px) {
+  .analytics-chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .analytics-page {
+    gap: 12px;
+  }
+
+  .analytics-heading-icon {
+    display: none;
+  }
+
+  .analytics-metrics {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .analytics-metric {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 10px;
+  }
+
+  .analytics-metric > strong {
+    margin: 0;
+    align-self: center;
+  }
+
+  .analytics-metric > p {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+
+  .analytics-row-name {
+    grid-column: 1 / 3;
+  }
+
+  .analytics-row-count {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+
+  .analytics-row-arrow {
+    grid-row: 1 / span 3;
+  }
+}
+
+.analytics-interpretation {
+  padding: clamp(14px, 2.1vw, 22px);
+  border-color: var(--primary-soft);
+  border-inline-start: 4px solid var(--primary);
+}
+
+.interpretation-header,
+.interpretation-intro,
+.interpretation-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.interpretation-header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.interpretation-title {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.interpretation-title h2 {
+  font-size: 17px;
+}
+
+.interpretation-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--warning);
+  font-size: 21px;
+}
+
+.interpretation-result {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.interpretation-findings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-block: 9px;
+}
+
+.interpretation-findings section {
+  min-width: 0;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: var(--background);
+}
+
+.interpretation-findings section:last-child {
+  background: var(--accent-soft);
+}
+
+.interpretation-findings h3 {
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.interpretation-findings p {
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .interpretation-findings {
+    grid-template-columns: 1fr;
+  }
+}

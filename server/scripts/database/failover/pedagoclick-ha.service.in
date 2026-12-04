@@ -1,0 +1,17 @@
+[Unit]
+Description=Pedagoclick local PostgreSQL failover and gateway
+After=network.target
+
+[Service]
+Type=simple
+UMask=0077
+Environment="PATH=@NODE_BIN@:/usr/local/bin:/usr/bin:/bin"
+ExecStart="@REPO@/server/scripts/database/failover/run.sh" "@RUNTIME@"
+Restart=always
+RestartSec=2
+# A controller restart must not stop the managed database processes.
+KillMode=process
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

@@ -6,7 +6,10 @@
   "scripts": {
     "test": "node --test test/grades.test.js",
     "dev": "nodemon src/index.js",
-    "test:workflow": "node --test test/workflow.test.js"
+    "test:workflow": "node --test test/workflow.test.js",
+    "lint": "node ../client/node_modules/eslint/bin/eslint.js --config ../client/eslint.server.config.js src test",
+    "test:http": "node --test test/http-contract.test.js",
+    "test:students": "node --test test/student-management.test.js"
   },
   "keywords": [],
   "author": "",

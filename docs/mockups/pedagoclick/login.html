@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#DB2777">
+  <title>Sign in · Pedagoclick prototype</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+  <script src="login.js" defer></script>
+</head>
+<body class="login-page">
+  <header class="login-header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v16H5.5A2.5 2.5 0 0 0 3 21V5.5Zm18 0A2.5 2.5 0 0 0 18.5 3H13v16h5.5A2.5 2.5 0 0 1 21 21V5.5Z"/>
+        </svg>
+      </span>
+      <div>Pedago<span class="brand-accent">click</span></div>
+    </div>
+    <label class="term login-appearance" for="appearance">Appearance
+      <select id="appearance">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="system">System</option>
+      </select>
+    </label>
+  </header>
+
+  <main class="login-layout">
+    <section class="login-intro" aria-labelledby="intro-title">
+      <div class="login-intro-copy">
+        <p class="eyebrow">School workspace</p>
+        <h2 id="intro-title">Class records in one place.</h2>
+        <p>Manage grades, review learner progress, and keep grading periods on track.</p>
+      </div>
+      <div class="login-illustration" aria-hidden="true">
+        <div class="illustration-orbit"></div>
+        <div class="illustration-sheet">
+          <div class="illustration-check">✓</div>
+          <i></i><i></i><i></i>
+        </div>
+        <span class="illustration-spark">✦</span>
+      </div>
+    </section>
+
+    <section class="login-panel panel" aria-labelledby="login-title">
+      <h1 id="login-title">Sign in to Pedagoclick</h1>
+      <p class="muted">Use a sample account to enter the prototype.</p>
+
+      <form id="login-form" class="login-form">
+        <label class="control" for="username">Username
+          <input id="username" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        </label>
+        <div class="control">
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input id="login-password" type="password" autocomplete="off" required>
+            <button class="button text password-toggle" id="password-toggle" type="button" aria-controls="login-password" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <p class="login-error" id="login-error" role="alert" hidden></p>
+        <button class="button primary sign-in" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+
+      <div class="demo-accounts">
+        <h2>Sample accounts</h2>
+        <p class="muted">Choose a role to fill in the sign-in form.</p>
+        <div class="demo-options" role="group" aria-label="Sample accounts">
+          <button class="button" type="button" data-demo-role="teacher" aria-pressed="false">Subject teacher</button>
+          <button class="button" type="button" data-demo-role="adviser" aria-pressed="false">Adviser</button>
+          <button class="button" type="button" data-demo-role="admin" aria-pressed="false">Administrator</button>
+        </div>
+      </div>
+      <p class="sr" id="login-status" role="status"></p>
+    </section>
+  </main>
+  <footer class="footer login-footer">Pedagoclick design prototype <span>·</span> Fictional accounts</footer>
+</body>
+</html>

@@ -27,3 +27,9 @@ export function validatePassword(password) {
   }
   return password;
 }
+
+export function requiredChoice(value, choices, label) {
+  if (!choices.includes(value))
+    throw new HttpError(400, `Choose a valid ${label}.`);
+  return value;
+}
