@@ -39,7 +39,7 @@ Use the existing Pedagoclick project with the repository root and the Services f
 
 Use the pooler hostname from **Supabase → Connect → Transaction pooler**, port `6543`, and the username `pc_cloud_api.<project-ref>` for the existing production role. URL-encode the password. Verify that the deployed runtime can validate the pooler's certificate. The local `PRIMARY_DATABASE_URL` points at the direct database and includes a CA file path on the school computer. Keep that setting in the school environment. `CLIENT_ORIGIN` is only needed when the browser and API use different origins. The snapshot, SQLite queue, static client paths, and test login password are school or local settings.
 
-Make a new deployment after changing variables. Verify that `/login` loads and `/api/health` returns HTTP 200 with `{"status":"ok","db":"connected"}`. Verify sign-in and an authenticated workspace read with an authorized account. Exercise grade entry and audit logging in Preview with a synthetic record.
+Make a new deployment after changing variables. Verify that `/#/login` loads and `/api/health` returns HTTP 200 with `{"status":"ok","db":"connected"}`. Vercel builds use fragment routes so that reloading a workspace URL serves the static app shell. Verify sign-in and an authenticated workspace read with an authorized account. Exercise grade entry and audit logging in Preview with a synthetic record.
 
 ## Acceptance
 

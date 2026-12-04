@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import process from "node:process";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import babel from "@rolldown/plugin-babel";
 import { defineConfig } from "vite";
@@ -24,6 +25,9 @@ function offlineShell() {
   };
 }
 export default defineConfig({
+  define: {
+    "import.meta.env.VITE_USE_HASH_ROUTER": JSON.stringify(process.env.VERCEL === "1"),
+  },
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
