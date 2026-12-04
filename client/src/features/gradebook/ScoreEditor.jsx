@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Drawer from "../../components/Drawer.jsx";
 import { ErrorMessage, Field } from "../../components/UiControls.jsx";
+import { savePreparedGrade } from "../../lib/offlineGrades.js";
 import { api } from "../../lib/httpClient.js";
 
 export default function ScoreEditor({
@@ -10,6 +11,8 @@ export default function ScoreEditor({
   descriptive,
   open,
   assignmentId,
+  termId,
+  revision,
   token,
   onClose,
   onSaved,
@@ -25,17 +28,13 @@ export default function ScoreEditor({
     setSaving(true);
     setError(null);
     try {
-      await api("/grades", {
-        token,
-        method: "PUT",
-        body: {
-          assignmentId,
-          itemId: item.item_id,
-          studentNumber: student.student_number,
-          ...(descriptive ? { level: value } : { score: Number(value) }),
-        },
-      });
-      onSaved();
+      const result = await savePreparedGrade(api, token, {
+        assignmentId,
+        itemId: item.item_id,
+        studentNumber: student.student_number,
+        ...(descriptive ? { level: value } : { score: Number(value) }),
+      }, { termId, revision });
+      onSaved(result);
     } catch (err) {
       setError(err);
       setSaving(false);

@@ -13,6 +13,9 @@ replication_env() {
 }
 case "${1:-}" in
 warehouse)
+  if [ -f .database-local/cloud/primary-active ]; then
+    exec node server/scripts/database/cloud-transfer.mjs refresh-cloud-warehouse
+  fi
   export PGUSER=pc_etl_worker PGPASSFILE="$root/etl$suffix.pass" PGSSLMODE=require
   psql -Xwq -d pedagoclick_test -f server/scripts/database/refresh.sql ;;
 backup)

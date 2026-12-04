@@ -27,6 +27,7 @@ export async function authenticate(req, res, next) {
 
   if (!rows[0]) return res.status(401).json({ error: "Account or session is unavailable." });
   req.user = rows[0];
+  req.tokenVersion = payload.version;
   return next();
 }
 

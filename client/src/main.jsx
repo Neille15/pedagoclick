@@ -9,3 +9,9 @@ createRoot(document.getElementById("root")).render(
     <BrowserRouter><App /></BrowserRouter>
   </StrictMode>,
 );
+
+if (import.meta.env.PROD && "serviceWorker" in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register("/offline-worker.js").catch(() => {
+    console.warn("Offline app shell could not be installed.");
+  });
+}

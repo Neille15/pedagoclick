@@ -15,3 +15,4 @@
 \ir ../../sql/022-student-management.sql
 \ir ../../sql/023-term2-demo-scores.sql
 \ir ../../sql/024-term2-demo-completion.sql
+\ir ../../sql/025-offline-grade-sync.sql

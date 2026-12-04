@@ -1,13 +1,30 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { Pool } from "pg";
 
-export const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  connectionTimeoutMillis: 2500,
-});
+const readContext = new AsyncLocalStorage();
 
-pool.on("error", (error) => {
-  console.error("Idle database connection closed:", error.code ?? error.name);
-});
+export function makePool(connectionString) {
+  const database = new Pool({
+    connectionString,
+    connectionTimeoutMillis: 2500,
+    max: 5,
+  });
+  database.on("error", (error) => {
+    console.error("Idle database connection closed:", error.code ?? error.name);
+  });
+  return database;
+}
+
+export const primaryPool = makePool(process.env.PRIMARY_DATABASE_URL ?? process.env.DATABASE_URL);
+export const pool = {
+  query: (...args) => (readContext.getStore() ?? primaryPool).query(...args),
+  connect: () => (readContext.getStore() ?? primaryPool).connect(),
+  end: () => primaryPool.end(),
+};
+
+export function withReadDatabase(database, work) {
+  return readContext.run(database, work);
+}
 
 const availabilityErrors = new Set([
   "ECONNREFUSED", "ECONNRESET", "EHOSTUNREACH", "ENETUNREACH", "ETIMEDOUT", "EPIPE",

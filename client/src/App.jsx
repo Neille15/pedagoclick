@@ -11,6 +11,8 @@ import {
   useNavigate,
 } from "react-router-dom";
 import { SESSION_ENDED_EVENT } from "./lib/httpClient.js";
+import { forgetOfflineSession } from "./lib/offlineGrades.js";
+import OfflineGradeStatus from "./components/OfflineGradeStatus.jsx";
 import { useApi } from "./hooks/useApi.js";
 import { Feedback } from "./components/UiControls.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
@@ -67,6 +69,7 @@ export default function App() {
   useEffect(() => {
     function endExpiredSession(event) {
       if (event.detail === token) {
+        void forgetOfflineSession(token).catch(() => {});
         sessionStorage.removeItem(SESSION_STORAGE_KEY);
         setMessage("Your session ended. Sign in again to continue.");
         setToken(null);
@@ -78,7 +81,10 @@ export default function App() {
 
   function updateSession(nextToken) {
     if (nextToken) sessionStorage.setItem(SESSION_STORAGE_KEY, nextToken);
-    else sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    else {
+      if (token) void forgetOfflineSession(token).catch(() => {});
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    }
     setMessage("");
     setToken(nextToken);
   }
@@ -117,6 +123,7 @@ export default function App() {
       context={workspace.data ?? workspace.previousData}
       onSignOut={() => updateSession(null)}
     >
+      {user.user_role !== "Admin" && <OfflineGradeStatus key={token} token={token} />}
       {years.error && (
         <div className="notice no-print" role="alert">
           Advisory access could not be checked.{" "}

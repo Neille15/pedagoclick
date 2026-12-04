@@ -5,6 +5,8 @@ import AssessmentForm from "../features/gradebook/AssessmentForm.jsx";
 import ScoreEditor from "../features/gradebook/ScoreEditor.jsx";
 import { useAcademicParams } from "../hooks/useAcademicParams.js";
 import { useApi } from "../hooks/useApi.js";
+import { api } from "../lib/httpClient.js";
+import { prepareGradebook } from "../lib/offlineGrades.js";
 import { componentNames } from "../lib/dashboardMetrics.js";
 
 function GradebookContent({ token, assignmentId }) {
@@ -15,6 +17,7 @@ function GradebookContent({ token, assignmentId }) {
     : "all";
   const [editing, setEditing] = useState(null);
   const [feedback, setFeedback] = useState("");
+  const [preparing, setPreparing] = useState(false);
   const [revision, setRevision] = useState(0);
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
@@ -64,15 +67,35 @@ function GradebookContent({ token, assignmentId }) {
     update({ page: null, ...changes });
   }
 
-  function scoreSaved() {
+  async function prepare() {
+    setPreparing(true);
+    try {
+      await prepareGradebook(api, token, assignmentId, termId);
+      setFeedback("This gradebook is available offline for this session.");
+    } catch (error) {
+      setFeedback(error.message);
+    } finally {
+      setPreparing(false);
+    }
+  }
+
+  function scoreSaved(result) {
     setEditing(null);
-    setFeedback("Score saved.");
+    setFeedback(result?.pending ? "Saved locally · Pending sync" : "Score saved.");
+    window.dispatchEvent(new Event("pedagoclick:grades-updated"));
+    if (result?.pending) return;
     if (statusFilter === "missing" && rosterPage > 1 && book.data.students.length === 1) {
       if (search) setSearchPage((value) => value - 1);
       else update({ page: rosterPage - 1 });
     }
     setRevision((value) => value + 1);
   }
+
+  useEffect(() => {
+    const refresh = () => setRevision((value) => value + 1);
+    window.addEventListener("pedagoclick:drafts-synced", refresh);
+    return () => window.removeEventListener("pedagoclick:drafts-synced", refresh);
+  }, []);
 
   function searchRoster(value) {
     setSearch(value);
@@ -93,6 +116,12 @@ function GradebookContent({ token, assignmentId }) {
         Back to My classes
       </BackLink>
       <h1>Grade entry</h1>
+      {book.data?.term.is_open && book.data.offlineSyncAvailable && !book.data.offline && (
+        <button type="button" disabled={preparing} onClick={prepare}>
+          {preparing ? "Preparing…" : "Prepare gradebook for offline use"}
+        </button>
+      )}
+      {book.data?.offline && <p className="notice">Showing the downloaded gradebook. Changes are pending until synced.</p>}
       {feedback && (
         <p className="notice" role="status">
           {feedback}
@@ -189,7 +218,7 @@ function GradebookContent({ token, assignmentId }) {
       {filterBook?.term.is_open === false && (
         <p className="notice">This term is closed. Results are read-only.</p>
       )}
-      {filterBook?.term.is_open && filterBook.resultKind !== "descriptive" && (
+      {filterBook?.term.is_open && filterBook.resultKind !== "descriptive" && !filterBook.offline && (
         <AssessmentForm
           key={termId}
           token={token}
@@ -284,6 +313,9 @@ function GradebookContent({ token, assignmentId }) {
               descriptive={descriptive}
               open={book.data.term.is_open}
               assignmentId={assignmentId}
+              termId={termId}
+              revision={results?.find((result) => result.item_id === item.item_id &&
+                result.student_number === editing.student_number)?.revision}
               token={token}
               onClose={() => setEditing(null)}
               onSaved={scoreSaved}

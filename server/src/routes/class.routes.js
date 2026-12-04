@@ -6,6 +6,7 @@ import {
   getGradebook,
   addAssessment,
   saveScore,
+  syncGrade,
 } from "../controllers/class.controller.js";
 
 const router = express.Router();
@@ -16,5 +17,6 @@ router.get("/my-classes/:assignmentId/terms", authenticate, canTeach, getClassTe
 router.get("/my-classes/:assignmentId/grades", authenticate, canTeach, getGradebook);
 router.post("/my-classes/:assignmentId/assessments", authenticate, canTeach, addAssessment);
 router.put("/grades", authenticate, canTeach, saveScore);
+router.post("/grades/sync", authenticate, canTeach, syncGrade);
 
 export default router;
