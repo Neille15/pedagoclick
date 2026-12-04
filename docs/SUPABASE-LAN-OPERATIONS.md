@@ -25,6 +25,22 @@ Create the dedicated `pc_backup_reader` PostgreSQL login on the local cluster us
 
 The installed snapshot transport works through the Supabase session pooler. Continuous logical replication remains a separate commissioning step that requires the direct Supabase endpoint, working IPv6, table publications, bounded WAL retention and monitoring. Keep the database snapshot path available until the continuous replica and its recovery procedure have been verified.
 
+## Vercel environments
+
+Use the existing Pedagoclick project with the repository root and the Services framework. `vercel.json` sends `/api/*` to Express and the remaining routes to Vite on the same domain.
+
+| Setting | Production | Preview | Development |
+| --- | --- | --- | --- |
+| `DATABASE_URL` | Supabase transaction pooler URI for the restricted `pc_cloud_api` login. Mark as sensitive. | Transaction pooler URI for an isolated database with synthetic records and its own restricted login. Mark as sensitive. | Local PostgreSQL URI in `server/.env`. |
+| `DATABASE_CA_CERT` | PEM certificate authority downloaded from the Supabase dashboard. The API uses it to verify the certificate and hostname. Use a URI without SSL query parameters. | The certificate authority for the Preview database, when it uses a private CA. | Follow the existing local connection configuration. |
+| `JWT_SECRET` | Generate a random secret with `openssl rand -hex 32`. Mark as sensitive. | Generate a separate random secret. Mark as sensitive. | Keep a separate local secret in `server/.env`. |
+| `VITE_API_URL` | Leave unset for same-origin requests. | Leave unset for same-origin requests. | Set the Express URL in `client/.env` when using the separate Vite server. |
+| `TEST_LOGIN_PASSWORD` | Leave unset. | Demo account seed password, when needed. Mark as sensitive. Only the seed script reads this variable. | Use `server/.env` when seeding local test accounts. |
+
+Use the pooler hostname from **Supabase → Connect → Transaction pooler**, port `6543`, and the username `pc_cloud_api.<project-ref>` for the existing production role. URL-encode the password. Verify that the deployed runtime can validate the pooler's certificate. The local `PRIMARY_DATABASE_URL` points at the direct database and includes a CA file path on the school computer. Keep that setting in the school environment. `CLIENT_ORIGIN` is only needed when the browser and API use different origins. The snapshot, SQLite queue, static client paths, and test login password are school or local settings.
+
+Make a new deployment after changing variables. Verify that `/login` loads and `/api/health` returns HTTP 200 with `{"status":"ok","db":"connected"}`. Verify sign-in and an authenticated workspace read with an authorized account. Exercise grade entry and audit logging in Preview with a synthetic record.
+
 ## Acceptance
 
 Run `server/scripts/database/verify-offline-grading.mjs` against a disposable `offline_sync_rehearsal` database and a separate prepared local snapshot. Configure its API with the restricted `pc_cloud_api` login, its admin test connection via `REHEARSAL_ADMIN_URL`, and the local queue and snapshot settings. The test temporarily blocks the rehearsal login, checks fallback reads and both queued result types, then restores the login and checks audit and idempotency. Set `TEST_PLAYWRIGHT_MODULE` and `TEST_CHROMIUM` to exercise an offline reload and reconnect in the production build.

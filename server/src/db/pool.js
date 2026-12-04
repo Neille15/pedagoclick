@@ -3,9 +3,10 @@ import { Pool } from "pg";
 
 const readContext = new AsyncLocalStorage();
 
-export function makePool(connectionString) {
+export function makePool(connectionString, ssl) {
   const database = new Pool({
     connectionString,
+    ssl,
     connectionTimeoutMillis: 2500,
     max: 5,
   });
@@ -15,7 +16,17 @@ export function makePool(connectionString) {
   return database;
 }
 
-export const primaryPool = makePool(process.env.PRIMARY_DATABASE_URL ?? process.env.DATABASE_URL);
+const primaryUrl = process.env.PRIMARY_DATABASE_URL ?? process.env.DATABASE_URL;
+const primaryCa = process.env.DATABASE_CA_CERT;
+let primarySsl;
+if (primaryCa) {
+  const url = new URL(primaryUrl);
+  if (["ssl", "sslcert", "sslkey", "sslmode", "sslrootcert"].some((key) => url.searchParams.has(key))) {
+    throw new Error("Remove SSL query parameters from the database URL when DATABASE_CA_CERT is set.");
+  }
+  primarySsl = { ca: primaryCa.replaceAll("\\n", "\n"), rejectUnauthorized: true };
+}
+export const primaryPool = makePool(primaryUrl, primarySsl);
 export const pool = {
   query: (...args) => (readContext.getStore() ?? primaryPool).query(...args),
   connect: () => (readContext.getStore() ?? primaryPool).connect(),
